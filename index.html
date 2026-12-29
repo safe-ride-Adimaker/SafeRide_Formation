@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Version de test : cette ligne demande aux moteurs de recherche de ne pas afficher le site. A supprimer au lancement. -->
+  <meta name="robots" content="noindex">
+  <title>En selle, formation vélo</title>
+  <!-- Sécurité : la page n'accepte que nos fichiers et YouTube -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://www.youtube-nocookie.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU ===== -->
+  <header>
+    <a class="logo" href="#accueil">En selle</a>
+    <nav>
+      <a href="#module1">Module 1</a>
+      <a href="#module2">Module 2</a>
+      <a href="#module3">Module 3</a>
+      <a href="#score">Score</a>
+    </nav>
+  </header>
+
+  <!-- ===== ACCUEIL ===== -->
+  <section id="accueil" class="affiche">
+    <div class="colonnes">
+      <div class="intro">
+        <h1>Le vélo est partagé. La route aussi.</h1>
+        <p>Trois modules courts pour prendre un vélo en libre-service, rouler en ville et éviter les pièges. Un score à la fin.</p>
+        <a class="bouton" href="#module1">Commencer la formation</a>
+      </div>
+      <img src="images/velo.svg" alt="Un vélo en libre-service jaune avec un panier">
+    </div>
+  </section>
+
+  <!-- ===== MODULE 1 ===== -->
+  <section id="module1">
+    <h2 class="titre">1. Avant de partir</h2>
+    <div class="colonnes contenu">
+      <!-- Pour mettre la vidéo, remplacer tout le bloc <div class="video"> par (avec l'identifiant YouTube) :
+           <iframe class="video" src="https://www.youtube-nocookie.com/embed/IDENTIFIANT" title="Vidéo du module 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+      <div class="video"><p><strong>Vidéo à venir</strong><br>Contrôler un vélo partagé en une minute</p></div>
+      <div>
+        <h3>Contrôle avant de démarrer</h3>
+        <p>D'autres l'ont utilisé avant toi : freins, pneus, selle, feux. En cas de défaut, choisis un autre vélo et signale-le.</p>
+        <h3>Pense au casque</h3>
+        <p>Il est obligatoire avant 12 ans et recommandé à tout âge. Apporte le tien.</p>
+        <h3>Vérifie les feux le soir</h3>
+        <p>Un feu blanc ou jaune à l'avant, un feu rouge non clignotant à l'arrière : obligatoires la nuit et par mauvaise visibilité.</p>
+      </div>
+    </div>
+
+    <!-- Vélo interactif : le texte de chaque point est dans "data-texte" -->
+    <div class="fond-clair">
+      <div class="colonnes contenu">
+        <div class="velo">
+          <img src="images/velo.svg" alt="">
+          <button id="point1" aria-label="Freins et sonnette" data-texte="Serre les deux freins en poussant le vélo : il doit s'arrêter net avec chacun. Essaie aussi la sonnette.">1</button>
+          <button id="point2" aria-label="Selle" data-texte="Règle-la à ta taille : assis, tu dois pouvoir poser la pointe des pieds au sol. Vérifie qu'elle ne tourne pas.">2</button>
+          <button id="point3" aria-label="Pneus" data-texte="Appuie avec le pouce : le pneu doit être ferme, sans coupure.">3</button>
+          <button id="point4" aria-label="Feu avant et réflecteurs" data-texte="Le feu avant est blanc ou jaune. Regarde aussi les réflecteurs orange des roues et des pédales.">4</button>
+          <button id="point5" aria-label="Feu arrière" data-texte="Il est rouge et ne clignote pas. Fais rouler le vélo pour vérifier qu'il s'allume.">5</button>
+        </div>
+        <div aria-live="polite">
+          <h3 id="point-titre">Fais le tour du vélo</h3>
+          <p id="point-texte">Touche un numéro pour savoir quoi contrôler.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz contenu" id="quiz1"><h3>Quiz du module 1</h3></div>
+  </section>
+
+  <!-- ===== MODULE 2 ===== -->
+  <section id="module2">
+    <h2 class="titre">2. Rouler en ville</h2>
+    <div class="colonnes contenu">
+      <div class="video"><p><strong>Vidéo à venir</strong><br>Un trajet en ville, filmé de derrière</p></div>
+      <div>
+        <h3>Garde un mètre à ta droite</h3>
+        <p>Roule à environ un mètre du trottoir et des voitures garées. Cela te protège des portières.</p>
+        <h3>Annonce tes changements de direction</h3>
+        <p>Regarde derrière toi, puis tends le bras avant de tourner.</p>
+        <h3>Laisse le trottoir aux piétons</h3>
+        <p>Seuls les enfants de moins de 8 ans peuvent y rouler, sauf marquage qui l'autorise. Sinon, descends et marche.</p>
+        <h3>Range téléphone et écouteurs</h3>
+        <p>Téléphone en main ou écouteur à l'oreille : l'amende est de 135 €.</p>
+      </div>
+    </div>
+    <div class="quiz contenu" id="quiz2"><h3>Quiz du module 2</h3></div>
+  </section>
+
+  <!-- ===== MODULE 3 ===== -->
+  <section id="module3">
+    <h2 class="titre">3. Éviter les pièges</h2>
+    <div class="colonnes contenu">
+      <div class="video"><p><strong>Vidéo à venir</strong><br>Ce que voit un conducteur de camion</p></div>
+      <div>
+        <h3>Reste hors des angles morts</h3>
+        <p>Le conducteur d'un bus ou d'un camion ne voit pas ce qui est collé à lui. Ne remonte pas le long d'un poids lourd : reste derrière.</p>
+        <h3>Rends-toi visible la nuit</h3>
+        <p>Hors agglomération, le gilet rétroréfléchissant est obligatoire la nuit et par mauvaise visibilité. En ville, il reste utile.</p>
+        <h3>Accident : protéger, alerter, secourir</h3>
+        <p>Mets-toi à l'abri, protège la zone, puis appelle le 15, le 18 ou le 112.</p>
+      </div>
+    </div>
+    <div class="quiz contenu" id="quiz3"><h3>Quiz du module 3</h3></div>
+  </section>
+
+  <!-- ===== SCORE ===== -->
+  <section id="score" class="bilan">
+    <h2>Ton score</h2>
+    <p class="note" id="note">0 / 12</p>
+    <p id="message" aria-live="polite">Réponds aux 12 questions pour terminer la formation.</p>
+    <button class="bouton" id="recommencer">Recommencer</button>
+  </section>
+
+  <footer>
+    <p>Prototype étudiant, projet Gamma (Adimaker, JUNIA). Ce site ne demande ni nom, ni e-mail.</p>
+    <p>Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34169">Service Public</a>, <a href="https://www.paris.fr/pages/securite-a-velo-on-demele-le-vrai-du-faux-32725">Ville de Paris</a>, <a href="https://lillemetropole.fr/sites/default/files/2023-01/MEL_auto_ecoleOK.pdf">Métropole européenne de Lille</a> (décembre 2026).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

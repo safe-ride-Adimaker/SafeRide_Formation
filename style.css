@@ -1,0 +1,101 @@
+/* ===== Police et couleurs ===== */
+@font-face { font-family: Overpass; font-weight: 400; src: url(polices/overpass-400.woff2); }
+@font-face { font-family: Overpass; font-weight: 900; src: url(polices/overpass-900.woff2); }
+
+:root {
+  color-scheme: light;
+  --bleu: #0b56ab;
+  --bleu-fonce: #083f80;
+  --bleu-clair: #e4effc;
+  --jaune: #e6f22a;
+  --noir: #101820;
+  --rouge: #b3141e;
+}
+
+/* ===== Règles générales ===== */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 60px; }
+body { margin: 0; background: white; color: var(--noir); font: 17px/1.55 Overpass, Arial, sans-serif; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 10px; }
+h1 { font-size: clamp(34px, 5vw, 50px); }
+h2 { font-size: clamp(28px, 4vw, 42px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 18px; max-width: 65ch; }
+img { width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--noir); outline-offset: 3px; box-shadow: 0 0 0 3px var(--jaune); }
+
+.contenu { max-width: 1160px; margin: auto; padding: 45px 20px; }
+.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+.fond-clair { background: var(--bleu-clair); }
+
+.bouton {
+  display: inline-block; padding: 13px 24px; border: 0; border-radius: 8px;
+  background: var(--jaune); color: var(--noir);
+  font: 900 18px Overpass, Arial, sans-serif; text-decoration: none; cursor: pointer;
+}
+.bouton:hover { background: white; }
+
+/* ===== Menu ===== */
+header {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bleu-fonce); padding: 0 20px;
+}
+header a { color: white; text-decoration: none; padding: 13px 10px; display: inline-block; }
+nav a:hover { background: var(--bleu); }
+.logo { font-size: 22px; font-weight: 900; padding-left: 0; }
+
+/* ===== Accueil ===== */
+.affiche { background: var(--bleu) url(images/rue.svg) center bottom repeat-x; color: white; }
+.affiche .colonnes { max-width: 1160px; margin: auto; padding: 50px 20px 6px; align-items: end; }
+.intro { background: var(--bleu); padding: 25px; border-radius: 14px; margin-bottom: 90px; }
+
+/* ===== Modules ===== */
+.titre { background: var(--bleu); color: white; margin: 0; padding: 25px max(20px, calc(50% - 560px)); }
+.video {
+  width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px;
+  background: var(--bleu-fonce); color: white;
+  display: grid; place-content: center; text-align: center; padding: 15px;
+}
+
+/* Les boutons sont placés sur le dessin en pourcentage */
+.velo { position: relative; }
+.velo button {
+  position: absolute; width: 46px; height: 46px; margin: -23px; border-radius: 50%;
+  border: 4px solid white; background: var(--bleu); color: white; font: 900 18px Overpass, Arial; cursor: pointer;
+}
+.velo button.vu { background: var(--jaune); color: var(--noir); border-color: var(--noir); }
+#point1 { left: 60%; top: 21%; }
+#point2 { left: 41%; top: 27%; }
+#point3 { left: 26%; top: 90%; }
+#point4 { left: 79%; top: 45%; }
+#point5 { left: 11%; top: 56%; }
+
+/* ===== Quiz ===== */
+.quiz { max-width: 1160px; }
+.question { max-width: 760px; margin-bottom: 30px; }
+.question button {
+  display: block; width: 100%; margin-bottom: 8px; padding: 12px 15px; text-align: left;
+  font: inherit; color: var(--noir); background: white; border: 2px solid #9db6d1; border-radius: 8px; cursor: pointer;
+}
+.question button:hover:enabled { background: var(--bleu-clair); }
+.question button.juste { border-color: var(--bleu); background: var(--bleu-clair); font-weight: 900; }
+.question button.faux { border-color: var(--rouge); }
+
+/* ===== Score et pied de page ===== */
+.bilan { background: var(--bleu); color: white; text-align: center; padding: 50px 20px; }
+.bilan p { margin-inline: auto; }
+.bilan .note { font-size: clamp(64px, 12vw, 120px); font-weight: 900; line-height: 1; }
+footer { background: var(--bleu-fonce); color: white; padding: 25px 20px; font-size: 15px; }
+footer p { margin: 0 auto 8px; max-width: 1120px; }
+footer a { color: white; }
+
+/* ===== Téléphone ===== */
+@media (max-width: 700px) {
+  .colonnes { grid-template-columns: 1fr; gap: 20px; }
+  .affiche .colonnes { padding-top: 15px; }
+  .intro { margin: 0; padding: 10px 0; }
+  header { padding: 0 10px; }
+  header a { padding: 13px 5px; font-size: 14px; }
+  .logo { font-size: 18px; }
+}
