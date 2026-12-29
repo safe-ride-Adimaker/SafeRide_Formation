@@ -107,10 +107,19 @@ function afficherScore() {
     } else {
       message.textContent = "Formation terminée. Relis les modules et réessaie pour atteindre 10 bonnes réponses.";
     }
+    compterFormationTerminee();
   }
 }
 
-// ===== 6. LE VÉLO INTERACTIF =====
+// ===== 6. COMPTER LES FORMATIONS TERMINÉES (GoatCounter) =====
+function compterFormationTerminee() {
+  // Si GoatCounter est bloqué (bloqueur de publicité), on ne fait rien
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "formation-terminee", title: "Formation terminée", event: true });
+  }
+}
+
+// ===== 7. LE VÉLO INTERACTIF =====
 for (const point of document.querySelectorAll(".velo button")) {
   point.addEventListener("click", function () {
     document.getElementById("point-titre").textContent = point.getAttribute("aria-label");
@@ -119,7 +128,7 @@ for (const point of document.querySelectorAll(".velo button")) {
   });
 }
 
-// ===== 7. DÉMARRAGE =====
+// ===== 8. DÉMARRAGE =====
 document.getElementById("recommencer").addEventListener("click", function () {
   window.scrollTo(0, 0);
   location.reload();

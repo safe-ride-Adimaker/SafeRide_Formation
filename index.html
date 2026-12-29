@@ -5,8 +5,8 @@
   <!-- Version de test : cette ligne demande aux moteurs de recherche de ne pas afficher le site. A supprimer au lancement. -->
   <meta name="robots" content="noindex">
   <title>SafeRide - formation vélo</title>
-  <!-- Sécurité : la page n'accepte que nos fichiers et YouTube -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://www.youtube-nocookie.com">
+  <!-- Sécurité : la page n'accepte que nos fichiers, GoatCounter et YouTube -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' https://saferide.goatcounter.com; connect-src https://saferide.goatcounter.com; frame-src https://www.youtube-nocookie.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -118,10 +118,12 @@
   </section>
 
   <footer>
-    <p>Prototype étudiant, projet Gamma (Adimaker, JUNIA). Ce site ne demande ni nom, ni e-mail.</p>
+    <p>Prototype étudiant, projet Gamma (Adimaker, JUNIA). Ce site ne demande ni nom, ni e-mail. Nous comptons les visites et les formations terminées de façon anonyme et sans cookie, avec GoatCounter.</p>
     <p>Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34169">Service Public</a>, <a href="https://www.paris.fr/pages/securite-a-velo-on-demele-le-vrai-du-faux-32725">Ville de Paris</a>, <a href="https://lillemetropole.fr/sites/default/files/2023-01/MEL_auto_ecoleOK.pdf">Métropole européenne de Lille</a> (décembre 2026).</p>
   </footer>
 
   <script src="script.js"></script>
+  <!-- Compte les visites : résultats sur https://saferide.goatcounter.com -->
+  <script data-goatcounter="https://saferide.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
